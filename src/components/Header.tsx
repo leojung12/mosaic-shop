@@ -1,5 +1,7 @@
 
 import Link from "next/link";
+import { Suspense } from "react";
+import AccountLink from "@/components/AccountLink";
 import HeaderBrand from "@/components/HeaderBrand";
 import Clock from "@/components/fx/Clock";
 import { UI } from "@/config/site";
@@ -32,6 +34,10 @@ export default function Header() {
           <Link href="/info" className="hover:opacity-60">
             {UI.info}
           </Link>
+
+          <Suspense fallback={<Link href="/login" className="hover:opacity-60">LOGIN</Link>}>
+            <AccountLink />
+          </Suspense>
         </nav>
       </div>
     </header>

@@ -9,7 +9,7 @@ import { browserClient } from "@/lib/supabase/browser";
 // (서버에서 세션을 읽으면 모든 페이지가 요청마다 그려져야 해서, 브라우저에서 확인한다)
 export default function AccountLink() {
   const pathname = usePathname();
-  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
     const supabase = browserClient();
@@ -21,9 +21,9 @@ export default function AccountLink() {
   return (
     <Link
       href={signedIn ? "/account" : "/login"}
-      className={`label hover-line transition-opacity ${signedIn === null ? "opacity-0" : ""}`}
+      className="hover:opacity-60"
     >
-      {signedIn ? "Account" : "Login"}
+      {signedIn ? "ACCOUNT" : "LOGIN"}
     </Link>
   );
 }
