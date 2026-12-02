@@ -7,10 +7,10 @@ import { UI } from "@/config/site";
 export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-[#24354A]/10 bg-[#A9C3E2]/90 text-[#24354A] backdrop-blur-xl">
-      <div className="mx-auto grid h-[64px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-8 lg:px-12">
+      <div className="mx-auto grid h-[64px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 md:px-8 lg:px-12">
 
         {/* Left navigation */}
-        <nav className="flex items-center gap-7 text-[13px] font-medium tracking-[0.18em]">
+        <nav className="flex items-center gap-3 text-[10px] font-medium tracking-[0.08em] md:gap-7 md:text-[13px] md:tracking-[0.18em]">
           <Link
             href="/shop"
             className="transition-opacity duration-300 hover:opacity-50"
@@ -20,14 +20,14 @@ export default function Header() {
 
           <Link
             href="/info"
-            className="hidden transition-opacity duration-300 hover:opacity-50 md:block"
+            className="transition-opacity duration-300 hover:opacity-50transition-opacity duration-300 hover:opacity-50"
           >
             {UI.info}
           </Link>
         </nav>
 
         {/* Center logo */}
-        <div className="flex scale-125 items-center justify-center">
+        <div className="flex items-center justify-center md:scale-125">
           <HeaderBrand />
         </div>
 
