@@ -11,14 +11,14 @@ export function Wordmark({ className = "" }: P) {
   );
 }
 
-// MOLT 전용 글씨 (public/brand/molt.svg — 동아리 MOSAIC 로고의 M·O 에 같은 식으로 그린 L·T, 2026-12-17).
+// MOLT 전용 글씨 (public/brand/molt.svg — Inter Tight 세미볼드를 바짝 붙인 글씨, 2026-12-17).
 // SVG 를 마스크로 써서 글자색(currentColor)을 따라간다. 너비나 높이 하나만 정하면 비율은 유지된다.
 export function ClubWordmark({ className = "" }: P) {
   return (
     <span
       role="img"
       aria-label={BRAND_NAME}
-      className={`inline-block aspect-[400/167] bg-current [mask:url(/brand/molt.svg)_center/contain_no-repeat] ${className}`}
+      className={`inline-block aspect-[2446/747] bg-current [mask:url(/brand/molt.svg)_center/contain_no-repeat] ${className}`}
     />
   );
 }
