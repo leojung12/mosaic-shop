@@ -16,7 +16,7 @@ export default function HomePage() {
       <HomeTheme />
       <HeroSlides />
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-5 pt-16 md:gap-8">
-        <h1 className="w-[86vw] md:w-[min(74vw,1180px)]">
+        <h1 className="w-[82vw] md:w-[min(60vw,960px,110svh)]">
           {/* 다른 화면으로 가면 이 로고가 왼쪽 위 작은 로고 자리로 날아간다 (HeaderBrand 와 같은 전환 이름) */}
           <ViewTransition name={BRAND_VT} share="morph" default="none">
             <ClubWordmark className="block w-full" />
