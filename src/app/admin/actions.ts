@@ -74,7 +74,7 @@ export async function saveProduct(_: AdminState, fd: FormData): Promise<AdminSta
     is_visible: fd.get("is_visible") === "on",
     sold_out: fd.get("sold_out") === "on",
     field: text(fd, "field") || null,
-    category: text(fd, "category") || "object",
+    category: text(fd, "category") || "ring",
     badge: text(fd, "badge").toUpperCase().slice(0, 12) || null,
   };
   if (!row.cutout || !row.cutout_w) return { ok: false, message: "누끼 이미지를 올려 주세요." };

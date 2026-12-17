@@ -301,7 +301,7 @@ export default function CheckoutForm({
           </label>
           <label className="flex items-start gap-2 text-muted">
             <input type="checkbox" checked={info.marketingAgreed} onChange={set("marketingAgreed")} className="mt-0.5 accent-current" />
-            <span>(선택) 새 오브제 소식을 이메일·문자로 받을게요.</span>
+            <span>(선택) 새 상품 소식을 이메일·문자로 받을게요.</span>
           </label>
         </div>
 

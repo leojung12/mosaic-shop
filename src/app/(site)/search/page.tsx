@@ -40,7 +40,7 @@ async function Results({ searchParams }: PageProps<"/search">) {
             name="q"
             defaultValue={query}
             autoFocus
-            placeholder="Search objects — vase, brass, 화병…"
+            placeholder="Search — ring, steel, 이어커프…"
             className="w-full bg-transparent font-serif text-[28px] outline-none placeholder:text-current/25 md:text-[40px]"
           />
         </label>
@@ -66,7 +66,7 @@ function NoResults({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <p className="font-serif text-[22px] leading-snug md:text-[28px]">찾는 오브제가 없어요.</p>
+      <p className="font-serif text-[22px] leading-snug md:text-[28px]">찾는 상품이 없어요.</p>
       <p className="mt-2 text-[14px] text-muted">다른 단어로 찾아보거나, 아래에서 둘러보세요.</p>
 
       <nav aria-label="카테고리" className="mt-8 flex flex-wrap gap-2">
@@ -83,7 +83,7 @@ function NoResults({ products }: { products: Product[] }) {
 
       {picks.length > 0 && (
         <section className="mt-16 border-t border-current/20 pt-6">
-          <h2 className="label mb-6 text-muted">이런 오브제는 어때요?</h2>
+          <h2 className="label mb-6 text-muted">이런 상품은 어때요?</h2>
           <ShopGrid products={picks} catalog={products.map((p) => p.slug)} />
         </section>
       )}

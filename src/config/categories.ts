@@ -1,10 +1,9 @@
 // 상품 카테고리. DB products.category 값(slug)과 맞춘다. 순서 = 숍 탭 순서.
+// 2026-12-17 메탈 라인업으로 교체 (DB 쪽은 supabase/migrations/20261217000001_metal_categories.sql)
 export const CATEGORIES = [
-  { slug: "vase", label: "Vases", ko: "화병" },
-  { slug: "candle", label: "Candle holders", ko: "캔들 홀더" },
-  { slug: "tableware", label: "Trays & Bowls", ko: "트레이·볼" },
-  { slug: "desk", label: "Desk", ko: "데스크" },
-  { slug: "object", label: "Objects", ko: "오브제" },
+  { slug: "ring", label: "Rings", ko: "링" },
+  { slug: "ear", label: "Ear cuffs & Hoops", ko: "이어커프·후프" },
+  { slug: "keyring", label: "Keyrings & Charms", ko: "키링·카라비너·백참" },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];

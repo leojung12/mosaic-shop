@@ -181,3 +181,13 @@ html[data-home] .site-footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
 }
+
+/* 헤더: 본문 위에서는 흰 바탕, 시작 화면에서는 투명 */
+.site-header {
+  background-color: color-mix(in srgb, var(--current-bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+}
+html[data-home] .site-header {
+  background-color: transparent;
+  backdrop-filter: none;
+}

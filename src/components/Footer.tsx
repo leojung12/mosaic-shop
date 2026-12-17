@@ -7,7 +7,7 @@ import { BRAND_NAME, UI } from "@/config/site";
 const COLUMNS = [
   {
     title: "Shop",
-    links: [{ href: "/shop", label: "All objects" }, ...CATEGORIES.map((c) => ({ href: `/shop/${c.slug}`, label: c.label }))],
+    links: [{ href: "/shop", label: "All metal" }, ...CATEGORIES.map((c) => ({ href: `/shop/${c.slug}`, label: c.label }))],
   },
   {
     title: "Help",
@@ -52,20 +52,20 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
 
   if (compact) {
     return (
-     <footer className="relative z-10 bg-[#EAF1F8] px-5 py-6 text-center text-[#24354A] md:text-left">
+     <footer className="relative z-10 px-5 pt-4 pb-[calc(20px+env(safe-area-inset-bottom))]">
          {line}
      </footer>
     );
   }
 
   return (
-   <footer className="site-footer mt-24 border-t border-[#D95083]/20 bg-[#EAF1F8] pt-12 pb-[calc(24px+env(safe-area-inset-bottom))] text-[#24354A] md:mt-32 md:pt-16">
+   <footer className="site-footer mt-24 border-t border-current/15 pt-12 pb-[calc(24px+env(safe-area-inset-bottom))] md:mt-32 md:pt-16">
       <div className="px-5 md:px-8">
         <div className="grid grid-cols-3 gap-y-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div className="col-span-3 md:col-span-1">
             <Seal className="size-[104px]" />
             <p className="mt-3 max-w-[260px] text-[13px] leading-relaxed">
-              Objects chosen slowly, kept for a long time. A small curated store in Seoul.
+              Metal only. Rings, ear cuffs and keyrings, selected in Seoul.
             </p>
           </div>
           {COLUMNS.map((c) => (
@@ -86,7 +86,7 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
 
         <div className="mt-20 flex border-t border-current/20 pt-6 md:mt-28 flex-col items-center gap-3 md:flex-row md:justify-between">
           {line}
-          <p className="label text-muted">Curated objects · Est. 2026</p>
+          <p className="label text-muted">Metal goods · Est. 2026</p>
         </div>
       </div>
     </footer>

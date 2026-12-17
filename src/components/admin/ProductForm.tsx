@@ -240,7 +240,7 @@ export default function ProductForm({ product: p }: { product: ProductRow | null
         <Section title="Display">
           <label className="block space-y-1">
             <span className="label text-muted">Category</span>
-            <select name="category" defaultValue={p?.category ?? "object"} className={adminInput}>
+            <select name="category" defaultValue={p?.category ?? "ring"} className={adminInput}>
               {CATEGORIES.map((c) => (
                 <option key={c.slug} value={c.slug}>
                   {c.label} · {c.ko}

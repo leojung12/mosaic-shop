@@ -28,7 +28,7 @@ export default function HiddenFx() {
     if (!w.__mosaicHi) {
       w.__mosaicHi = true;
       console.log(
-        `%c${BRAND_NAME}%c\nObjects gathered one piece at a time.`,
+        `%c${BRAND_NAME}%c\nMetal only. Selected in Seoul.`,
         "font:700 28px Didot,serif;letter-spacing:.04em",
         "font:12px monospace;color:#888",
       );

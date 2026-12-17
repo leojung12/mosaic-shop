@@ -171,7 +171,7 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
                   </span>
                 </div>
                 <p className="label text-center text-muted">
-                  {BRAND_NAME} — objects chosen slowly, kept for a long time.
+                  {BRAND_NAME} — metal only, selected in Seoul.
                 </p>
               </div>
             }

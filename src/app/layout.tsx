@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { HERO_SLIDES } from "@/config/hero-slides";
 import { SITE, SITE_URL } from "@/config/site";
 import { brand, courier, fell, gowun, pretendard } from "./fonts";
 import "./globals.css";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: SITE.name,
     description: SITE.description,
-    images: [{ url: "/home/riso-blue.webp", width: 2560, height: 1371 }],
+    images: [HERO_SLIDES[0].wide],
     locale: "ko_KR",
   },
   twitter: { card: "summary_large_image" },

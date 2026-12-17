@@ -29,7 +29,7 @@ export default function ShopView({
             <h1 className="font-serif text-[32px] leading-none md:text-[48px]">{cat.label}</h1>
             <span className="label text-muted">{cat.ko}</span>
           </div>
-          <span className="label text-muted tabular-nums">{String(items.length).padStart(2, "0")} objects</span>
+          <span className="label text-muted tabular-nums">{String(items.length).padStart(2, "0")} pieces</span>
         </header>
         <ShopGrid key={cat.slug} products={items} catalog={catalog} />
       </Shell>
@@ -52,7 +52,7 @@ export default function ShopView({
     { key: "best", title: "Best", items: best },
     { key: "pick", title: "MD Pick", items: pick },
     { key: "new", title: "New Arrivals", items: fresh },
-    { key: "all", title: "All Objects", items: products },
+    { key: "all", title: "All Metal", items: products },
   ].filter((s) => s.items.length);
 
   // 같은 상품이 여러 섹션에 나오면 처음 나온 곳만 상세로 날아가는 전환을 갖는다
@@ -61,7 +61,7 @@ export default function ShopView({
     items.filter((p) => !seen.has(p.slug) && seen.add(p.slug)).map((p) => p.slug);
 
   return (
-    <Shell title="All objects">
+    <Shell title="All metal">
       <div className="border-t border-current">
         {sections.map((s, i) => (
           // 첫 구역 아래는 화면에 들어올 때 그린다
