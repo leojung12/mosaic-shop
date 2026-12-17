@@ -52,9 +52,10 @@ export default function HeroSlides() {
             </div>
           );
         })}
-        {/* 사진은 밝게 두고, 글자가 있는 위·아래만 어둡게 */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
+        {/* 가운데 로고가 읽히게 전체를 살짝, 메뉴가 있는 위·아래는 조금 더 어둡게 */}
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/40 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black/65 to-transparent" />
       </div>
       <p className="label absolute right-5 bottom-[calc(14px+env(safe-area-inset-bottom))] z-20 tabular-nums text-white/70 md:right-8">
         {index + 1} / {n}

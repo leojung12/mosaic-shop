@@ -11,9 +11,16 @@ export function Wordmark({ className = "" }: P) {
   );
 }
 
-// 시작 화면·왼쪽 위 로고. MOLT 그림 로고가 정해지면 여기만 바꾼다 (지금은 보류라 글자 워드마크).
+// MOLT 전용 글씨 (public/brand/molt.svg — 넓고 굵은 글자가 서로 녹아 붙은 모양, 2026-12-17).
+// SVG 를 마스크로 써서 글자색(currentColor)을 따라간다. 너비나 높이 하나만 정하면 비율은 유지된다.
 export function ClubWordmark({ className = "" }: P) {
-  return <Wordmark className={className} />;
+  return (
+    <span
+      role="img"
+      aria-label={BRAND_NAME}
+      className={`inline-block aspect-[1000/155] bg-current [mask:url(/brand/molt.svg)_center/contain_no-repeat] ${className}`}
+    />
+  );
 }
 
 // 시작 화면 첫 장: 동아리 로고 + 아래 양옆 두 줄 문구 (가운데 가는 세로선)
