@@ -31,7 +31,7 @@ export default function ShopView({
           </div>
           <span className="label text-muted tabular-nums">{String(items.length).padStart(2, "0")} pieces</span>
         </header>
-        <ShopGrid key={cat.slug} products={items} catalog={catalog} />
+        {items.length ? <ShopGrid key={cat.slug} products={items} catalog={catalog} /> : <Empty />}
       </Shell>
     );
   }
@@ -60,6 +60,14 @@ export default function ShopView({
   const morphOf = (items: Product[]) =>
     items.filter((p) => !seen.has(p.slug) && seen.add(p.slug)).map((p) => p.slug);
 
+  if (!products.length) {
+    return (
+      <Shell title="All metal">
+        <Empty />
+      </Shell>
+    );
+  }
+
   return (
     <Shell title="All metal">
       <div className="border-t border-current">
@@ -85,6 +93,16 @@ export default function ShopView({
         ))}
       </div>
     </Shell>
+  );
+}
+
+// 상품이 아직 없을 때
+function Empty() {
+  return (
+    <div className="flex min-h-[50svh] flex-col items-center justify-center gap-3 text-center">
+      <p className="label">Coming soon</p>
+      <p className="text-muted">새 메탈 제품을 준비하고 있어요.</p>
+    </div>
   );
 }
 

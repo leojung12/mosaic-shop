@@ -20,7 +20,8 @@ import { getProduct, getProducts } from "@/lib/products";
 
 export async function generateStaticParams() {
   const products = await getProducts();
-  return products.map((p) => ({ slug: p.slug }));
+  // 보이는 상품이 하나도 없으면 빌드가 멈추므로 자리표시 주소 하나를 준다 (열면 404)
+  return products.length ? products.map((p) => ({ slug: p.slug })) : [{ slug: "none" }];
 }
 
 export async function generateMetadata(props: PageProps<"/product/[slug]">): Promise<Metadata> {
