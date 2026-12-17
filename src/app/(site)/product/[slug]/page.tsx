@@ -61,6 +61,8 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
   const pad = (n: number, k = 3) => String(n).padStart(k, "0");
   const cat = categoryOf(product.category);
   const { w, d, h } = product.size;
+  // 작은 메탈 제품은 가로·세로·높이로 딱 나뉘지 않아, 상품정보고시의 '크기' 문구가 있으면 그대로 쓴다
+  const sizeText = product.notice["크기"] ?? `W ${w} × D ${d} × H ${h} cm`;
   const photo = product.images[0] ?? product.cutout;
   // Detail 탭 마지막 사진 뒤에 넣는 작은 이름 — 첫 화면(ProductHero)과 같은 계산을 화면 대신 칸 폭(cqw) 기준으로.
   // 칸이 정사각형이라 높이 제한도 폭(cqw)으로 계산한다 (cqh 는 폭 기준 컨테이너에서 화면 높이로 잘못 잡혀 모바일에서 글씨가 넘쳤음)
@@ -148,12 +150,11 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
                 <p className="max-w-[440px] text-center font-serif text-[22px] leading-[1.35] md:text-[28px]">
                   {product.name.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase())}, in {product.color.toLowerCase()}.
                 </p>
-                <DetailShot src={photo} alt="" zoom={1.8} focus="50% 30%" />
                 <div className="label max-w-[440px] text-center leading-[2] text-muted">
                   {product.material}
-                  <br />W {w} × D {d} × H {h} cm · {product.weightG.toLocaleString("ko-KR")} g
+                  <br />
+                  {sizeText}
                 </div>
-                <DetailShot src={photo} alt="" zoom={2.6} focus="55% 60%" />
                 <div className="@container relative aspect-square w-full max-w-[560px] overflow-hidden bg-(--tile)">
                   {/* 맨 위 첫 화면의 축소판 — 뒤에 큰 이름, 그 위에 오브제 (글씨 크기는 이 칸 크기에 맞춰 같은 비율로) */}
                   <p
@@ -181,11 +182,13 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
                 <InfoBlock title="Size & Material">
                   <dl className="label grid grid-cols-[96px_1fr] gap-y-2 normal-case">
                     <dt className="text-muted uppercase">Size</dt>
-                    <dd>
-                      W {w} × D {d} × H {h} cm
-                    </dd>
-                    <dt className="text-muted uppercase">Weight</dt>
-                    <dd>{product.weightG.toLocaleString("ko-KR")} g</dd>
+                    <dd className="font-sans">{sizeText}</dd>
+                    {product.weightG > 0 && (
+                      <>
+                        <dt className="text-muted uppercase">Weight</dt>
+                        <dd>{product.weightG.toLocaleString("ko-KR")} g</dd>
+                      </>
+                    )}
                     <dt className="text-muted uppercase">Material</dt>
                     <dd className="font-sans">{product.material}</dd>
                   </dl>
@@ -235,8 +238,8 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
   );
 }
 
-// 큰 디테일 사진. zoom 을 주면 같은 원본(긴 변 3200px)의 일부를 확대해 보여 준다 — 질감·마감 컷
-function DetailShot({ src, alt, zoom = 1, focus = "50% 50%" }: { src: string; alt: string; zoom?: number; focus?: string }) {
+// 큰 디테일 사진. (확대 컷은 공급처 사진 해상도가 낮아 뺐다 — 직접 촬영하면 다시 넣기)
+function DetailShot({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden bg-(--tile)">
       <Image
@@ -244,10 +247,8 @@ function DetailShot({ src, alt, zoom = 1, focus = "50% 50%" }: { src: string; al
         alt={alt}
         fill
         quality={90}
-        // 확대한 만큼 큰 원본을 받아야 흐리지 않다
-        sizes={`(min-width: 768px) ${Math.round(880 * zoom)}px, ${Math.round(100 * zoom)}vw`}
-        className="object-cover"
-        style={{ transform: `scale(${zoom})`, transformOrigin: focus }}
+        sizes="(min-width: 768px) 880px, 100vw"
+        className="object-contain mix-blend-multiply"
       />
     </div>
   );

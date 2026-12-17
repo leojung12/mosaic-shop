@@ -40,8 +40,8 @@ export default function ProductHero({ product: p, no, total }: { product: Produc
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.slug]);
   const ratio = p.cutoutSize.w / p.cutoutSize.h;
-  // 실제 높이(cm)에 비례: 키 큰 화병은 크게, 낮은 볼·조약돌은 작게 (화면 높이 20~56%)
-  const objH = Math.min(56, Math.max(20, p.size.h * 1.9));
+  // 작은 메탈 제품이라 실제 크기 대신 모양으로 정한다: 옆으로 긴 것은 낮게, 세로로 긴 것은 높게 (화면 높이 %)
+  const objH = ratio > 1.3 ? 32 : 44;
   const pad = (n: number) => String(n).padStart(2, "0");
   // 이름이 타자 치듯 — 왼쪽부터 한 글자씩 또박또박 나타난다
   const typing = useTyping(p.name, !!reduce);

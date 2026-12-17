@@ -18,7 +18,8 @@ export const SITE_URL =
 //  'cart'     = 자체 장바구니·토스페이먼츠 결제 (2026-11-02 구현)
 //  'soon'     = 판매 전 (COMING SOON + 오픈 알림 신청)
 //  'external' = 상품의 externalUrl(스마트스토어 등)로 새 탭 이동
-export const CHECKOUT_MODE: "cart" | "soon" | "external" = "cart";
+// 2026-12-18: 사업자등록·토스 실결제 계약 전이라 'soon'. 끝나면 'cart' 로 바꾼다
+export const CHECKOUT_MODE: "cart" | "soon" | "external" = "soon";
 
 export const UI = {
   info: "Info",
