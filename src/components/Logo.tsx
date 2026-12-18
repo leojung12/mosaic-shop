@@ -10,14 +10,14 @@ export function Wordmark({ className = "" }: P) {
   );
 }
 
-// MOLT 로고 (public/brand/molt-ring.svg, 2026-12-18) — Inter Tight 세미볼드 대문자에, O 만 비스듬히 놓인 반지로 그렸다 (아래쪽 띠가 두껍게 보임).
+// MOLT 로고 (public/brand/molt-ring.svg, 2026-12-18) — Inter Tight 미디엄(500) 대문자에, O 만 비스듬히 놓인 반지로 그렸다 (아래쪽 띠가 두껍게 보임).
 // SVG 를 마스크로 써서 글자색(currentColor)을 따라간다. 너비나 높이 하나만 정하면 비율은 유지된다.
 export function ClubWordmark({ className = "" }: P) {
   return (
     <span
       role="img"
       aria-label={BRAND_NAME}
-      className={`inline-block aspect-[5660/1655] bg-current [mask:url(/brand/molt-ring.svg)_center/contain_no-repeat] ${className}`}
+      className={`inline-block aspect-[5593/1655] bg-current [mask:url(/brand/molt-ring.svg)_center/contain_no-repeat] ${className}`}
     />
   );
 }
