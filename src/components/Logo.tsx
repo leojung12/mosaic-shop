@@ -11,14 +11,15 @@ export function Wordmark({ className = "" }: P) {
   );
 }
 
-// MOLT 전용 글씨 (public/brand/molt-script.svg — Mrs Saint Delafield 필기체로 쓴 "Molt", 2026-12-18. 무료 OFL 글꼴).
+// MOLT 로고 (public/brand/molt-melt.svg, 2026-12-18) — Inter Tight 세미볼드 대문자에, O 만 녹아서 아래로 흘러내리는 액체 금속 고리로 그렸다.
+// 방울이 기준선 아래로 내려가서 그림 높이의 아래쪽 약 40%는 방울 자리다.
 // SVG 를 마스크로 써서 글자색(currentColor)을 따라간다. 너비나 높이 하나만 정하면 비율은 유지된다.
 export function ClubWordmark({ className = "" }: P) {
   return (
     <span
       role="img"
       aria-label={BRAND_NAME}
-      className={`inline-block aspect-[1980/785] bg-current [mask:url(/brand/molt-script.svg)_center/contain_no-repeat] ${className}`}
+      className={`inline-block aspect-[5675/2665] bg-current [mask:url(/brand/molt-melt.svg)_center/contain_no-repeat] ${className}`}
     />
   );
 }
