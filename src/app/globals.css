@@ -91,17 +91,23 @@ body {
 
 /* 페이지 전환 (React ViewTransition) ---------------------------------- */
 /* 화면 전체(헤더·배경)는 부드럽게 교차 */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 380ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+/* 잔상 방지: 이전 화면은 짧게 먼저 사라지고, 새 화면은 그 뒤에 나타난다 (두 화면이 오래 겹치지 않게) */
+::view-transition-old(root) {
+  animation: 140ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
 }
-/* 이전 페이지는 살짝 위로 빠지고, 새 페이지는 겹치며 바로 올라온다 (중간에 빈 틈이 없게) */
+::view-transition-new(root) {
+  animation: 320ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both vt-fade-in;
+}
+/* 전환 중에도 클릭이 아래 페이지로 통과하게 */
+::view-transition {
+  pointer-events: none;
+}
+/* 이전 페이지는 짧게 위로 빠지고, 다 빠진 뒤 새 페이지가 올라온다 (겹쳐 보이는 잔상 없이) */
 ::view-transition-old(.page-exit) {
-  animation: 280ms cubic-bezier(0.4, 0, 1, 1) both page-out;
+  animation: 140ms cubic-bezier(0.4, 0, 1, 1) both page-out;
 }
 ::view-transition-new(.page-enter) {
-  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both page-in;
+  animation: 480ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both page-in;
 }
 ::view-transition-group(*) {
   will-change: transform;
@@ -140,6 +146,16 @@ body {
   }
 }
 
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes page-out {
   to {
     opacity: 0;
