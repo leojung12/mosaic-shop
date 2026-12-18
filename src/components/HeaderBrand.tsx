@@ -16,7 +16,7 @@ export default function HeaderBrand() {
   return (
     <HomeLink aria-label={`${BRAND_NAME} — Home`} className="block transition-opacity hover:opacity-60">
       <ViewTransition name={BRAND_VT} share="morph" default="none">
-        <ClubWordmark className="mt-[14px] block h-[28px] md:mt-[15px] md:h-[30px]" />
+        <ClubWordmark className="block h-[17px] md:h-[19px]" />
       </ViewTransition>
     </HomeLink>
   );
