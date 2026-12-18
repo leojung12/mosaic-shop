@@ -8,7 +8,7 @@ import { ClubWordmark } from "@/components/Logo";
 import { CATEGORIES } from "@/config/categories";
 import { BRAND_NAME } from "@/config/site";
 
-// 시작 화면: 화면 전체에 메탈 사진이 넘어감 → 가운데 큰 회색 반투명 MOLT 로고 + 소개 → 아래 카테고리.
+// 시작 화면: 화면 전체에 메탈 사진이 넘어감 → 가운데 큰 흰색 필기체 Molt 로고 + 소개 → 아래 카테고리.
 // 이 화면에서만 헤더·footer 글자가 흰색 (HomeTheme 가 <html data-home> 을 켠다 → globals.css)
 export default function HomePage() {
   return (
@@ -19,7 +19,7 @@ export default function HomePage() {
         <h1 className="w-[60vw] md:w-[min(44vw,760px,90svh)]">
           {/* 다른 화면으로 가면 이 로고가 왼쪽 위 작은 로고 자리로 날아간다 (HeaderBrand 와 같은 전환 이름) */}
           <ViewTransition name={BRAND_VT} share="morph" default="none">
-            <ClubWordmark className="block w-full text-[#d4d4d4]/60" />
+            <ClubWordmark className="block w-full text-white drop-shadow-[0_1px_12px_rgba(0,0,0,0.25)]" />
           </ViewTransition>
         </h1>
       </div>
