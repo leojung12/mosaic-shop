@@ -4,7 +4,6 @@ import Footer from "@/components/Footer";
 import HeroSlides from "@/components/home/HeroSlides";
 import HomeTheme from "@/components/home/HomeTheme";
 import { ClubWordmark } from "@/components/Logo";
-import { BRAND_NAME } from "@/config/site";
 
 // 시작 화면: 화면 전체에 메탈 사진이 넘어감 → 가운데 흰색 MOLT 로고(아래 문구와 같은 타자기 글씨에 O 는 반지, PC 화면 폭의 약 20%) + 소개 (카테고리 바로가기는 2026-12-18 뺐다 — 숍 맨 위 메뉴로).
 // 이 화면에서만 헤더·footer 글자가 흰색 (HomeTheme 가 <html data-home> 을 켠다 → globals.css)
@@ -23,7 +22,7 @@ export default function HomePage() {
       </div>
       <div className="relative z-10 px-5 pb-4 md:pb-6">
         <p className="label mx-auto mb-1 max-w-[440px] text-center leading-[1.8] text-white/85">
-          {BRAND_NAME}. Metal only.
+          Metal only.
           <br />
           Rings, ear cuffs and keyrings, selected in Seoul.
         </p>
