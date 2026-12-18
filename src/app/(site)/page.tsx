@@ -3,10 +3,10 @@ import { BRAND_VT } from "@/lib/motion";
 import Footer from "@/components/Footer";
 import HeroSlides from "@/components/home/HeroSlides";
 import HomeTheme from "@/components/home/HomeTheme";
-import GlassWordmark from "@/components/home/GlassWordmark";
+import { ClubWordmark } from "@/components/Logo";
 import { BRAND_NAME } from "@/config/site";
 
-// 시작 화면: 화면 전체에 메탈 사진이 넘어감 → 가운데 큰 리퀴드 글래스 MOLT 로고(O 는 반지) + 소개 (카테고리 바로가기는 2026-12-18 뺐다 — 숍 맨 위 메뉴로).
+// 시작 화면: 화면 전체에 메탈 사진이 넘어감 → 가운데 흰색 MOLT 로고(O 는 반지, PC 화면 폭의 약 20%) + 소개 (카테고리 바로가기는 2026-12-18 뺐다 — 숍 맨 위 메뉴로).
 // 이 화면에서만 헤더·footer 글자가 흰색 (HomeTheme 가 <html data-home> 을 켠다 → globals.css)
 export default function HomePage() {
   return (
@@ -14,10 +14,10 @@ export default function HomePage() {
       <HomeTheme />
       <HeroSlides />
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-5 pt-16 md:gap-8">
-        <h1 className="w-[62vw] md:w-[min(40vw,700px,80svh)]">
+        <h1 className="w-[52vw] md:w-[min(20vw,320px)]">
           {/* 다른 화면으로 가면 이 로고가 왼쪽 위 작은 로고 자리로 날아간다 (HeaderBrand 와 같은 전환 이름) */}
           <ViewTransition name={BRAND_VT} share="morph" default="none">
-            <GlassWordmark className="w-full" />
+            <ClubWordmark className="block w-full text-white" />
           </ViewTransition>
         </h1>
       </div>
