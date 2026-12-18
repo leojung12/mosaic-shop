@@ -45,7 +45,7 @@ export function Lockup({ className = "" }: P) {
   );
 }
 
-// 원형 도장: 바깥 두 줄 원 사이로 문구가 돌고, 가운데 이름 첫 글자
+// 원형 도장: 바깥 두 줄 원 사이로 문구가 돌고, 가운데 반지 O
 export function Seal({ className, title = `${BRAND_NAME} — Metal goods, Seoul` }: P) {
   const text = `${BRAND_NAME} · METAL GOODS ONLY · SEOUL · EST. 2026 · `;
   return (
@@ -61,18 +61,13 @@ export function Seal({ className, title = `${BRAND_NAME} — Metal goods, Seoul`
           {text}
         </textPath>
       </text>
-      <text
-        x="100"
-        y="100"
-        textAnchor="middle"
-        dominantBaseline="central"
+      {/* 가운데: 로고의 반지 O (molt-ring.svg 의 O 와 같은 모양) */}
+      <path
+        transform="translate(100 100) scale(0.042)"
         fill="currentColor"
-        fontFamily="var(--font-brand), Didot, serif"
-        fontWeight="700"
-        fontSize="64"
-      >
-        {BRAND_NAME.charAt(0)}
-      </text>
+        fillRule="evenodd"
+        d="M-775,0 A775,760 0 1,1 775,0 A775,760 0 1,1 -775,0Z M-530,-209 A530,380 0 1,0 530,-209 A530,380 0 1,0 -530,-209Z"
+      />
     </svg>
   );
 }
