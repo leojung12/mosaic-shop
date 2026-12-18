@@ -1,10 +1,11 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import PageMotion from "@/components/PageMotion";
 import ShopGrid from "@/components/shop/ShopGrid";
-import { categoryOf } from "@/config/categories";
+import { CATEGORIES, categoryOf } from "@/config/categories";
 import type { Product } from "@/types/product";
 
-// 숍 목록. 카테고리는 숍에 들어오기 전(시작 화면)에서 고른다.
+// 숍 목록. 맨 위 카테고리 메뉴(All · Rings · …)로 고른다 (2026-12-18, 시작 화면의 바로가기는 뺐다).
 //  전체(/shop) — 아르제처럼 Best · MD Pick · New Arrivals · All objects 로 나눠 접었다 폈다
 //  카테고리(/shop/vase …) — 격자 하나
 export default function ShopView({
@@ -22,7 +23,7 @@ export default function ShopView({
   if (cat) {
     const items = products.filter((p) => p.category === cat.slug);
     return (
-      <Shell>
+      <Shell active={cat.slug}>
         {/* 카테고리 제목: 영문 이름 · 한글 이름 · 상품 수 */}
         <header className="mb-8 flex items-end justify-between gap-4 border-b border-current pb-4 md:mb-12">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -62,14 +63,14 @@ export default function ShopView({
 
   if (!products.length) {
     return (
-      <Shell title="All metal">
+      <Shell title="All metal" active="all">
         <Empty />
       </Shell>
     );
   }
 
   return (
-    <Shell title="All metal">
+    <Shell title="All metal" active="all">
       <div className="border-t border-current">
         {sections.map((s, i) => (
           // 첫 구역 아래는 화면에 들어올 때 그린다
@@ -96,6 +97,28 @@ export default function ShopView({
   );
 }
 
+// 카테고리 메뉴: 올리면 밑줄이 왼쪽에서 그어진다 (hover-line). 지금 보고 있는 곳은 밑줄이 그어진 채로
+function CategoryMenu({ active }: { active: string }) {
+  const items = [{ slug: "all", label: "All", href: "/shop" }, ...CATEGORIES.map((c) => ({ slug: c.slug, label: c.label, href: `/shop/${c.slug}` }))];
+  return (
+    <nav aria-label="Categories" className="mb-8 md:mb-10">
+      <ul className="label flex flex-wrap items-baseline gap-x-5 gap-y-2 md:gap-x-7">
+        {items.map((c) => (
+          <li key={c.slug}>
+            <Link
+              href={c.href}
+              aria-current={c.slug === active ? "page" : undefined}
+              className={`hover-line ${c.slug === active ? "bg-size-[100%_1px] text-(--current-ink)" : "text-muted hover:text-(--current-ink)"}`}
+            >
+              {c.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 // 상품이 아직 없을 때
 function Empty() {
   return (
@@ -107,11 +130,12 @@ function Empty() {
 }
 
 // title을 주면 화면 읽기용 h1을 넣는다 (화면에 보이는 h1을 직접 그리는 페이지는 생략)
-function Shell({ title, children }: { title?: string; children: ReactNode }) {
+function Shell({ title, active, children }: { title?: string; active: string; children: ReactNode }) {
   return (
     <PageMotion>
       <section className="mx-auto max-w-[972px] px-5 pt-24 pb-24 md:px-6 md:pt-28">
         {title && <h1 className="sr-only">{title}</h1>}
+        <CategoryMenu active={active} />
         {children}
       </section>
     </PageMotion>
