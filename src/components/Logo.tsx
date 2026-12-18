@@ -10,15 +10,21 @@ export function Wordmark({ className = "" }: P) {
   );
 }
 
-// MOLT 로고 (public/brand/molt-ring.svg, 2026-12-18) — Inter Tight 미디엄(500) 대문자에, O 만 비스듬히 놓인 반지로 그렸다 (아래쪽 띠가 두껍게 보임).
-// SVG 를 마스크로 써서 글자색(currentColor)을 따라간다. 너비나 높이 하나만 정하면 비율은 유지된다.
+// MOLT 로고 (2026-12-18) — 메뉴·안내 문구와 같은 타자기 글씨(Courier Prime 보통 굵기)로 통일.
+// 글자를 SVG 안에 그려서 너비나 높이 하나만 정하면 비율대로 커진다. 색은 글자색(currentColor)을 따라간다.
 export function ClubWordmark({ className = "" }: P) {
   return (
-    <span
+    <svg
+      viewBox="1 1 234 63"
       role="img"
       aria-label={BRAND_NAME}
-      className={`inline-block aspect-[5593/1655] bg-current [mask:url(/brand/molt-ring.svg)_center/contain_no-repeat] ${className}`}
-    />
+      className={`aspect-[234/63] ${className}`}
+      fill="currentColor"
+    >
+      <text x="0" y="62" fontSize="100" fontFamily="var(--font-courier), monospace">
+        {BRAND_NAME}
+      </text>
+    </svg>
   );
 }
 
