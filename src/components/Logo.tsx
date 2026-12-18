@@ -11,7 +11,7 @@ export function Wordmark({ className = "" }: P) {
   );
 }
 
-// MOLT 로고 (public/brand/molt-melt.svg, 2026-12-18) — Inter Tight 세미볼드 대문자에, 글자 아래가 녹아 바닥에 넓게 고이고 군데군데 흘러내린다 (O 아래 방울이 가장 길다).
+// MOLT 로고 (public/brand/molt-melt.svg, 2026-12-18) — Inter Tight 세미볼드 대문자에, O 만 녹고, 녹은 금속이 바닥을 타고 M·L·T 아래까지 번지며 군데군데 흘러내린다 (M·L·T 는 반듯하게).
 // 방울이 기준선 아래로 내려가서 그림 높이의 아래쪽 약 40%는 방울 자리다.
 // SVG 를 마스크로 써서 글자색(currentColor)을 따라간다. 너비나 높이 하나만 정하면 비율은 유지된다.
 export function ClubWordmark({ className = "" }: P) {
@@ -19,7 +19,7 @@ export function ClubWordmark({ className = "" }: P) {
     <span
       role="img"
       aria-label={BRAND_NAME}
-      className={`inline-block aspect-[5754/2461] bg-current [mask:url(/brand/molt-melt.svg)_center/contain_no-repeat] ${className}`}
+      className={`inline-block aspect-[5824/2548] bg-current [mask:url(/brand/molt-melt.svg)_center/contain_no-repeat] ${className}`}
     />
   );
 }
