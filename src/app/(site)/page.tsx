@@ -6,7 +6,7 @@ import HomeTheme from "@/components/home/HomeTheme";
 import { ClubWordmark } from "@/components/Logo";
 import { BRAND_NAME } from "@/config/site";
 
-// 시작 화면: 화면 전체에 메탈 사진이 넘어감 → 가운데 흰색 MOLT 로고(아래 문구와 같은 타자기 글씨, PC 화면 폭의 약 20%) + 소개 (카테고리 바로가기는 2026-12-18 뺐다 — 숍 맨 위 메뉴로).
+// 시작 화면: 화면 전체에 메탈 사진이 넘어감 → 가운데 흰색 MOLT 로고(아래 문구와 같은 타자기 글씨에 O 는 반지, PC 화면 폭의 약 20%) + 소개 (카테고리 바로가기는 2026-12-18 뺐다 — 숍 맨 위 메뉴로).
 // 이 화면에서만 헤더·footer 글자가 흰색 (HomeTheme 가 <html data-home> 을 켠다 → globals.css)
 export default function HomePage() {
   return (

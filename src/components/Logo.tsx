@@ -10,7 +10,8 @@ export function Wordmark({ className = "" }: P) {
   );
 }
 
-// MOLT 로고 (2026-12-18) — 메뉴·안내 문구와 같은 타자기 글씨(Courier Prime 보통 굵기)로 통일.
+// MOLT 로고 (2026-12-18) — 메뉴·안내 문구와 같은 타자기 글씨(Courier Prime 보통 굵기)에, O 만 반지 모양.
+// 이름이 바뀌면 이 글자들도 직접 고쳐야 한다.
 // 글자를 SVG 안에 그려서 너비나 높이 하나만 정하면 비율대로 커진다. 색은 글자색(currentColor)을 따라간다.
 export function ClubWordmark({ className = "" }: P) {
   return (
@@ -21,9 +22,19 @@ export function ClubWordmark({ className = "" }: P) {
       className={`aspect-[234/63] ${className}`}
       fill="currentColor"
     >
-      <text x="0" y="62" fontSize="100" fontFamily="var(--font-courier), monospace">
-        {BRAND_NAME}
-      </text>
+      <g fontSize="100" fontFamily="var(--font-courier), monospace">
+        <text x="0" y="62">
+          M
+        </text>
+        <text x="120" y="62">
+          LT
+        </text>
+      </g>
+      {/* O = 비스듬히 본 반지 (아래쪽 띠가 두껍다). 띠 굵기는 옆 글자 획에 맞춤. 탭 아이콘(app/icon.png)과 같은 모티프 */}
+      <path
+        fillRule="evenodd"
+        d="M62 33a28 30 0 1 1 56 0a28 30 0 1 1 -56 0ZM69 27a21 18 0 1 1 42 0a21 18 0 1 1 -42 0Z"
+      />
     </svg>
   );
 }
