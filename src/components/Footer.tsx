@@ -1,33 +1,8 @@
 import Link from "next/link";
 import { BUSINESS, isTBD } from "@/config/business";
-import { CATEGORIES } from "@/config/categories";
-import { Seal } from "@/components/Logo";
 import { BRAND_NAME, UI } from "@/config/site";
 
-const COLUMNS = [
-  {
-    title: "Shop",
-    links: [{ href: "/shop", label: "All metal" }, ...CATEGORIES.map((c) => ({ href: `/shop/${c.slug}`, label: c.label }))],
-  },
-  {
-    title: "Help",
-    links: [
-      { href: "/orders", label: "Order lookup" },
-      { href: "/info#shipping", label: "Shipping" },
-      { href: "/info#returns", label: "Returns" },
-      { href: "/info#contact", label: "Contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { href: "/terms", label: "Terms" },
-      { href: "/privacy", label: "Privacy" },
-    ],
-  },
-];
-
-// 링크 + 명세 §5의 사업자 정보 한 줄.
+// 사업자 정보 한 줄 + 안내·약관·개인정보 링크 (2026-12-18: 위의 도장·링크 칸은 뺐다).
 // compact: 모바일 홈 마지막 장처럼 자리가 좁은 곳에서는 한 줄만.
 export default function Footer({ compact = false }: { compact?: boolean }) {
   const items = [
@@ -47,6 +22,15 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
       <Link href="/info" className="label hover:opacity-60">
         {UI.info}
       </Link>
+      {/* 약관·개인정보처리방침은 법적으로 늘 보여야 해서 이 줄에 둔다 */}
+      <span aria-hidden>·</span>
+      <Link href="/terms" className="label hover:opacity-60">
+        Terms
+      </Link>
+      <span aria-hidden>·</span>
+      <Link href="/privacy" className="label hover:opacity-60">
+        Privacy
+      </Link>
     </div>
   );
 
@@ -59,32 +43,9 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-   <footer className="site-footer mt-24 border-t border-current/15 pt-12 pb-[calc(24px+env(safe-area-inset-bottom))] md:mt-32 md:pt-16">
+   <footer className="site-footer mt-24 border-t border-current/15 pt-6 pb-[calc(24px+env(safe-area-inset-bottom))] md:mt-32">
       <div className="px-5 md:px-8">
-        <div className="grid grid-cols-3 gap-y-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div className="col-span-3 md:col-span-1">
-            <Seal className="size-[104px]" />
-            <p className="mt-3 max-w-[260px] text-[13px] leading-relaxed">
-              Metal only. Rings, ear cuffs and keyrings, selected in Seoul.
-            </p>
-          </div>
-          {COLUMNS.map((c) => (
-            <div key={c.title}>
-              <p className="label text-muted">{c.title}</p>
-              <ul className="mt-3 space-y-1.5 text-[13px]">
-                {c.links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="hover-line">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-20 flex border-t border-current/20 pt-6 md:mt-28 flex-col items-center gap-3 md:flex-row md:justify-between">
+        <div className="flex flex-col items-center gap-3 md:flex-row md:justify-between">
           {line}
           <p className="label text-muted">Metal goods · Est. 2026</p>
         </div>

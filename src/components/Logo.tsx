@@ -2,7 +2,6 @@ import { BRAND_NAME } from "@/config/site";
 
 // 로고 (2026-11). 이름은 아직 임시라서 로고가 이름에 묶이지 않게 했다.
 //  워드마크 — 이름을 Bodoni Moda 굵은 대문자로. config/site.ts 의 BRAND_NAME 만 바꾸면 따라 바뀜
-//  도장 — 이름 첫 글자 모노그램 둘레에 타자기 글씨가 도는 원형 씰 (빈티지 라벨 느낌)
 type P = { className?: string; title?: string };
 
 export function Wordmark({ className = "" }: P) {
@@ -42,33 +41,6 @@ export function Lockup({ className = "" }: P) {
         </span>
       </div>
     </div>
-  );
-}
-
-// 원형 도장: 바깥 두 줄 원 사이로 문구가 돌고, 가운데 반지 O
-export function Seal({ className, title = `${BRAND_NAME} — Metal goods, Seoul` }: P) {
-  const text = `${BRAND_NAME} · METAL GOODS ONLY · SEOUL · EST. 2026 · `;
-  return (
-    <svg viewBox="0 0 200 200" role="img" aria-label={title} className={className} fill="none">
-      <defs>
-        <path id="seal-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
-      </defs>
-      <circle cx="100" cy="100" r="94" stroke="currentColor" strokeWidth="1" />
-      <circle cx="100" cy="100" r="90" stroke="currentColor" strokeWidth="0.5" />
-      <circle cx="100" cy="100" r="60" stroke="currentColor" strokeWidth="0.5" />
-      <text fill="currentColor" fontFamily="var(--font-courier), monospace" fontSize="12">
-        <textPath href="#seal-ring" textLength="462" lengthAdjust="spacing">
-          {text}
-        </textPath>
-      </text>
-      {/* 가운데: 로고의 반지 O (molt-ring.svg 의 O 와 같은 모양) */}
-      <path
-        transform="translate(100 100) scale(0.042)"
-        fill="currentColor"
-        fillRule="evenodd"
-        d="M-775,0 A775,760 0 1,1 775,0 A775,760 0 1,1 -775,0Z M-530,-209 A530,380 0 1,0 530,-209 A530,380 0 1,0 -530,-209Z"
-      />
-    </svg>
   );
 }
 
