@@ -1,4 +1,5 @@
 ﻿date_kst,checked_at_kst,overall,https_home,hsts,nosniff,tracked_sensitive_files,public_secret_variables,npm_high_critical,commit,actions_run
+2026-12-26,2026-12-26T15:11:05+09:00,REVIEW,PASS,PASS,REVIEW,PASS,PASS,PASS,0213b5358a10e608394b989f6d1476b64de65078,https://github.com/leojung12/mosaic-shop/actions/runs/51907433370
 2026-12-25,2026-12-25T15:23:52+09:00,REVIEW,PASS,PASS,REVIEW,PASS,PASS,PASS,0213b5358a10e608394b989f6d1476b64de65078,https://github.com/leojung12/mosaic-shop/actions/runs/51739077173
 2026-12-24,2026-12-24T15:21:29+09:00,REVIEW,PASS,PASS,REVIEW,PASS,PASS,PASS,0213b5358a10e608394b989f6d1476b64de65078,https://github.com/leojung12/mosaic-shop/actions/runs/51525749439
 2026-12-23,2026-12-23T15:14:15+09:00,REVIEW,PASS,PASS,REVIEW,PASS,PASS,PASS,0213b5358a10e608394b989f6d1476b64de65078,https://github.com/leojung12/mosaic-shop/actions/runs/51263720333
