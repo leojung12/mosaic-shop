@@ -113,6 +113,14 @@ html[data-home]::view-transition-old(.page-exit) {
   animation: none;
   opacity: 0;
 }
+/* 홈 슬로건은 애니메이션 없이: 홈에 오면 바로 그 자리에, 떠나면 바로 사라진다 */
+::view-transition-group(home-slogan),
+::view-transition-new(home-slogan) {
+  animation: none;
+}
+::view-transition-old(home-slogan) {
+  display: none;
+}
 ::view-transition-new(.page-enter) {
   animation: 480ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both page-in;
 }

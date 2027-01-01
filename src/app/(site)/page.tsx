@@ -12,16 +12,18 @@ export default function HomePage() {
     <div className="relative flex h-svh min-h-[560px] flex-col overflow-hidden text-white">
       <HomeTheme />
       <HeroSlides />
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-5 pt-16 md:gap-8">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-5 px-5 pt-16 md:gap-6">
         <h1 className="w-[52vw] md:w-[min(20vw,320px)]">
           {/* 다른 화면으로 가면 이 로고가 왼쪽 위 작은 로고 자리로 날아간다 (HeaderBrand 와 같은 전환 이름) */}
           <ViewTransition name={BRAND_VT} share="morph" default="none">
             <ClubWordmark className="block w-full text-white" />
           </ViewTransition>
         </h1>
-      </div>
-      <div className="relative z-10 px-5 pb-4 md:pb-6">
-        <p className="label mx-auto mb-1 max-w-[440px] text-center leading-[1.8] text-white/85">
+        {/* 슬로건: 로고 바로 아래. 화면 전환 때도 움직이거나 번지지 않게 전환에서 뺀다 (globals.css home-slogan) */}
+        <p
+          className="label max-w-[440px] text-center leading-[1.8] text-white/85"
+          style={{ viewTransitionName: "home-slogan" }}
+        >
           Metal only.
           <br />
           Rings, ear cuffs and keyrings, selected in Seoul.
